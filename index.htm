@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng Ngày Quốc Tế Phụ Nữ 8/3</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #ffebf3;
+            background-image: url('https://images.unsplash.com/photo-1614854262318-831574f15f1f?q=80&w=1000');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #333;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 235, 243, 0.7);
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background-color: rgba(255, 105, 180, 0.85);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(255, 105, 180, 0.3);
+            border: 8px solid white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header h1 {
+            font-size: 2.8rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.3rem;
+            color: white;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+        
+        .hello-kitty {
+            position: absolute;
+            width: 120px;
+            opacity: 0.9;
+        }
+        
+        .kitty-left {
+            top: 10px;
+            left: 20px;
+        }
+        
+        .kitty-right {
+            top: 10px;
+            right: 20px;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .message-card {
+            flex: 1;
+            min-width: 300px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.2);
+            border: 5px solid #ff69b4;
+        }
+        
+        .message-card h2 {
+            color: #ff1493;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            text-align: center;
+            border-bottom: 3px dotted #ff69b4;
+            padding-bottom: 10px;
+        }
+        
+        .message-card p {
+            line-height: 1.7;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            text-align: justify;
+        }
+        
+        .gallery {
+            flex: 1;
+            min-width: 300px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.2);
+            border: 5px solid #ff69b4;
+        }
+        
+        .gallery h2 {
+            color: #ff1493;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            text-align: center;
+            border-bottom: 3px dotted #ff69b4;
+            padding-bottom: 10px;
+        }
+        
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        
+        .image-grid img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 3px solid #ffb6c1;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .image-grid img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+        }
+        
+        .wishes {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.2);
+            border: 5px solid #ff69b4;
+            margin-bottom: 40px;
+        }
+        
+        .wishes h2 {
+            color: #ff1493;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            text-align: center;
+            border-bottom: 3px dotted #ff69b4;
+            padding-bottom: 10px;
+        }
+        
+        .wish-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        
+        .wish-box {
+            background-color: #fff0f7;
+            border-radius: 15px;
+            padding: 20px;
+            width: 280px;
+            text-align: center;
+            border: 3px solid #ffb6c1;
+            transition: transform 0.3s;
+        }
+        
+        .wish-box:hover {
+            transform: translateY(-10px);
+        }
+        
+        .wish-box i {
+            font-size: 2.5rem;
+            color: #ff1493;
+            margin-bottom: 15px;
+        }
+        
+        .wish-box p {
+            font-style: italic;
+            line-height: 1.5;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 25px;
+            background-color: rgba(255, 105, 180, 0.85);
+            border-radius: 20px;
+            color: white;
+            box-shadow: 0 10px 20px rgba(255, 105, 180, 0.3);
+            border: 5px solid white;
+        }
+        
+        footer p {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .heart {
+            color: #ff0000;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .floating-elements {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .floating-element {
+            position: absolute;
+            color: rgba(255, 105, 180, 0.4);
+            font-size: 2rem;
+            animation: float 8s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .hello-kitty {
+                width: 80px;
+            }
+            
+            .kitty-left, .kitty-right {
+                position: relative;
+                top: 0;
+                left: 0;
+                right: 0;
+                margin: 0 auto 15px;
+                display: block;
+            }
+            
+            .main-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements" id="floatingElements"></div>
+    
+    <div class="container">
+        <header>
+            <img src="https://cdn.pixabay.com/photo/2014/04/02/17/04/bow-307792_1280.png" alt="Hello Kitty" class="hello-kitty kitty-left">
+            <h1><i class="fas fa-heart"></i> Chúc Mừng Ngày Quốc Tế Phụ Nữ 8/3 <i class="fas fa-heart"></i></h1>
+            <p>Gửi đến những người phụ nữ tuyệt vời nhất - Mẹ, chị, em, bạn bè và đồng nghiệp - những lời chúc tốt đẹp và tràn đầy yêu thương nhân ngày 8/3!</p>
+            <img src="https://cdn.pixabay.com/photo/2014/04/02/17/04/bow-307792_1280.png" alt="Hello Kitty" class="hello-kitty kitty-right">
+        </header>
+        
+        <div class="main-content">
+            <div class="message-card">
+                <h2><i class="fas fa-quote-left"></i> Thông Điệp Ngày 8/3 <i class="fas fa-quote-right"></i></h2>
+                <p>Ngày Quốc tế Phụ nữ 8/3 là dịp để tôn vinh vẻ đẹp, sự dịu dàng và sức mạnh của phái nữ. Đây là ngày mà cả thế giới dành sự quan tâm, trân trọng đến một nửa xinh đẹp của nhân loại.</p>
+                <p>Phụ nữ chính là những đóa hoa tô điểm cho cuộc sống thêm rực rỡ. Họ mang trong mình vẻ đẹp kỳ diệu của tạo hóa, sự mềm mại, kiên cường và tình yêu thương vô bờ bến.</p>
+                <p>Nhân ngày 8/3, chúng ta hãy cùng gửi những lời chúc tốt đẹp nhất, những món quà ý nghĩa nhất đến những người phụ nữ mà chúng ta yêu thương. Chúc các bà, các mẹ, các chị, các em và các bạn nữ luôn xinh đẹp, hạnh phúc và thành công trong cuộc sống!</p>
+                <p>Hãy luôn yêu thương và trân trọng những người phụ nữ bên cạnh mình, không chỉ trong ngày 8/3 mà trong tất cả những ngày còn lại của năm.</p>
+            </div>
+            
+            <div class="gallery">
+                <h2><i class="fas fa-images"></i> Hình Ảnh Hello Kitty Chúc Mừng</h2>
+                <div class="image-grid">
+                    <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Hello Kitty 1">
+                    <img src="https://images.unsplash.com/photo-1562184552-8263d6d5d7d6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Hello Kitty 2">
+                    <img src="https://images.unsplash.com/photo-1589874186480-ecd08596d62e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Hello Kitty 3">
+                    <img src="https://images.unsplash.com/photo-1570194065657-42272d957d50?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Hello Kitty 4">
+                    <img src="https://images.unsplash.com/photo-1559235038-1b0d0e6d8a3f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Hello Kitty 5">
+                    <img src="https://images.unsplash.com/photo-1614854262318-831574f15f1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Hello Kitty 6">
+                </div>
+            </div>
+        </div>
+        
+        <div class="wishes">
+            <h2><i class="fas fa-star"></i> Những Lời Chúc Hay Ngày 8/3 <i class="fas fa-star"></i></h2>
+            <div class="wish-container">
+                <div class="wish-box">
+                    <i class="fas fa-heart"></i>
+                    <p>Chúc những người phụ nữ tuyệt vời luôn rạng ngời, xinh đẹp và hạnh phúc. Mong mọi điều tốt lành sẽ đến với bạn!</p>
+                </div>
+                
+                <div class="wish-box">
+                    <i class="fas fa-gift"></i>
+                    <p>Nhân ngày 8/3, chúc bạn luôn thành công trong công việc, viên mãn trong tình yêu và hạnh phúc trong cuộc sống!</p>
+                </div>
+                
+                <div class="wish-box">
+                    <i class="fas fa-crown"></i>
+                    <p>Bạn xứng đáng nhận được tất cả những điều tốt đẹp nhất. Chúc bạn ngày càng tỏa sáng và thành công rực rỡ!</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p><i class="fas fa-heart heart"></i> Website được tạo với tất cả tình yêu thương dành tặng phụ nữ nhân ngày 8/3 <i class="fas fa-heart heart"></i></p>
+            <p>Chủ đề Hello Kitty - Biểu tượng của sự dễ thương và nữ tính</p>
+            <p>© 2023 - Chúc mừng ngày Quốc tế Phụ nữ 8/3</p>
+        </footer>
+    </div>
+
+    <script>
+        // Tạo các phần tử trôi nổi
+        const floatingElementsContainer = document.getElementById('floatingElements');
+        const emojis = ['🌸', '🎀', '💕', '🎁', '💖', '✨', '🎉', '💐', '🦋', '🧁'];
+        
+        for (let i = 0; i < 25; i++) {
+            const element = document.createElement('div');
+            element.classList.add('floating-element');
+            element.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+            
+            // Vị trí ngẫu nhiên
+            element.style.left = Math.random() * 100 + '%';
+            
+            // Kích thước ngẫu nhiên
+            const size = Math.random() * 30 + 20;
+            element.style.fontSize = size + 'px';
+            
+            // Độ trong suốt ngẫu nhiên
+            element.style.opacity = Math.random() * 0.5 + 0.3;
+            
+            // Tốc độ trôi nổi ngẫu nhiên
+            const duration = Math.random() * 10 + 10;
+            element.style.animationDuration = duration + 's';
+            
+            // Độ trễ ngẫu nhiên
+            element.style.animationDelay = Math.random() * 5 + 's';
+            
+            floatingElementsContainer.appendChild(element);
+        }
+        
+        // Hiệu ứng cho tiêu đề
+        const title = document.querySelector('header h1');
+        title.addEventListener('mouseover', function() {
+            this.style.transform = 'scale(1.05)';
+            this.style.transition = 'transform 0.3s';
+        });
+        
+        title.addEventListener('mouseout', function() {
+            this.style.transform = 'scale(1)';
+        });
+        
+        // Thay đổi màu nền ngẫu nhiên cho các wish-box
+        const wishBoxes = document.querySelectorAll('.wish-box');
+        const colors = ['#fff0f7', '#fffaf0', '#f0fff4', '#f0f8ff', '#f9f0ff'];
+        
+        wishBoxes.forEach(box => {
+            box.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        });
+    </script>
+</body>
+</html>
